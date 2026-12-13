@@ -49,6 +49,8 @@
 
 > 本轮未对系统环境做任何改动：没有全局 pip 安装，没有下载 Python 解释器，没有注册 MySQL 服务，没有安装 Ollama。
 
+远程仓库：`main` 分支已推送至 <https://github.com/YYL0320/Information_system.git>，本地已建立 `origin/main` 跟踪关系。
+
 ### v0.1.0 — 2026-12-13 · 项目初始化
 
 **范围**：把毕业设计从「只有一份任务书」推进到「有设计文档、有仓库骨架」。
@@ -88,7 +90,6 @@
 - 前端 Vite 脚手架源码（`index.html`、`src/`）尚未创建
 - MySQL 服务尚未注册为 Windows 服务、数据库与账号未创建
 - Ollama 尚未安装，模型尚未拉取
-- 远程仓库首次推送待执行（需凭据）
 
 ### 更早版本
 
@@ -127,4 +128,5 @@
 4. 安装 Ollama 与 qwen2.5、bge-m3；注册 MySQL 服务并建库
 5. 创建 `code/backend/app/` 骨架与 `/api/health`
 6. 前端生成 Vite 脚手架与登录页
-7. 首次推送远程仓库（需 GitHub 凭据）
+
+已完成：远程仓库初始化并推送 `main`（2026-12-13）。
