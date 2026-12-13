@@ -10,10 +10,10 @@
 
 | 项 | 值 |
 | --- | --- |
-| 版本号 | **v0.1.0** |
-| 阶段 | 项目启动：文档体系与工程环境就位 |
+| 版本号 | **v0.1.1** |
+| 阶段 | 设计文档阶段（本轮只交付文档，不安装任何依赖） |
 | 最近更新 | 2026-12-13 |
-| 下一版本目标 | v0.2.0 后端骨架与数据库落地 |
+| 下一版本目标 | v0.2.0 按文档落地后端骨架与数据库 |
 
 版本号规则：`v主版本.次版本.修订号`
 
@@ -25,33 +25,55 @@
 
 ## 变更记录
 
+### v0.1.1 — 2026-12-13 · 撤销依赖安装，回归纯文档阶段
+
+**范围**：按「先不要安装任何东西，只把文档写好」的要求，把 v0.1.0 期间创建的本地依赖全部清除，仓库保持「文档 + 依赖声明」的最小状态。
+
+删除：
+
+- `code/backend/.venv/`（Python 3.13.14 虚拟环境，106 个包，约 376MB）——已删除
+- `code/frontend/node_modules/`（85 个包，约 116MB）——已删除
+
+保留：
+
+- `code/backend/requirements.txt`、`requirements-dev.txt`——**仅是依赖声明**，未安装
+- `code/frontend/package.json`、`package-lock.json`——**仅是依赖声明与版本锁定**，未安装
+- `.tools/`——本地工具库文档（不提交）
+
+同步修正的文档表述：
+
+- `02-技术选型.md`：版本表由「实际安装版本」改为「参考版本（已在 Python 3.13 上解析验证，当前未安装）」
+- `11-部署与环境.md`：「当前状态」列由「已就绪」改为「未安装」
+- `README.md`：进度说明改为「依赖未安装，按需自行安装」
+- `.tools/环境清单.md`：改为版本参考 + 踩坑记录，不再声称已安装
+
+> 本轮未对系统环境做任何改动：没有全局 pip 安装，没有下载 Python 解释器，没有注册 MySQL 服务，没有安装 Ollama。
+
 ### v0.1.0 — 2026-12-13 · 项目初始化
 
-**范围**：把毕业设计从「只有一份任务书」推进到「有设计文档、有仓库、有可运行环境」。
+**范围**：把毕业设计从「只有一份任务书」推进到「有设计文档、有仓库骨架」。
 
 新增：
 
 - `docs/design/` 分册设计文档 12 篇：项目总览、需求分析、技术选型、系统架构、数据库、知识库、话术生成、后端、前端、权限与数据隔离、测试与验收、部署与环境
 - `docs/main/VERSION.md`（本文件）
 - 仓库基础设施：`.gitignore`、`.gitattributes`、`README.md`
-- `code/backend/`：`requirements.txt`、`requirements-dev.txt`，Python 3.13 虚拟环境 `.venv`
+- `code/backend/`：`requirements.txt`、`requirements-dev.txt`（依赖声明）
 - `code/frontend/`：`package.json`（Vue 3 + Vite + Element Plus + Pinia + Vue Router + Axios）
 - `.tools/`：本地工具库文档 4 篇（`README.md`、`环境清单.md`、`常用命令.md`、`待装清单.md`），按约定**不提交**到 Git
 
-环境落实（已实际验证可导入 / 可运行）：
+依赖版本参考（曾在 Python 3.13 上解析验证，v0.1.1 已卸载，仅作选型记录）：
 
-| 项 | 结果 |
+| 项 | 解析到的版本 |
 | --- | --- |
-| 后端虚拟环境 | `code/backend/.venv`，Python 3.13.14，106 个包，约 376MB |
-| 后端依赖自检 | fastapi 0.168.0 / sqlalchemy 2.1.10 / pymysql 2.2.8 / alembic 1.20.1 / pydantic 2.14.4 / PyJWT 2.15.1 / passlib 1.9.6 / bcrypt 4.0.1 / chromadb 1.5.9 / pypdf 7.3.1 / python-docx 1.2.0 / ollama / pytest 9.2.0 / ruff 0.17.7 —— 全部 import 通过 |
-| 前端依赖 | `code/frontend/node_modules`，85 个包，约 116MB；vue 3.5.47 / vite 6.4.6 / element-plus 2.14.9 / pinia 2.3.1 / vue-router 4.6.5 / axios 1.22.0 |
-| 前端构建工具 | `npx vite --version` → 6.4.6，Node 22.23.4 可用 |
+| 后端 | fastapi 0.168.0 / sqlalchemy 2.1.10 / pymysql 2.2.8 / alembic 1.20.1 / pydantic 2.14.4 / PyJWT 2.15.1 / passlib 1.9.6 / bcrypt 4.0.1 / chromadb 1.5.9 / pypdf 7.3.1 / python-docx 1.2.0 / ollama / pytest 9.2.0 / ruff 0.17.7 |
+| 前端 | vue 3.5.47 / vite 6.4.6 / element-plus 2.14.9 / pinia 2.3.1 / vue-router 4.6.5 / axios 1.22.0 |
 
-初始化过程中处理的三个问题（已记入 `02-技术选型.md` 与 `.tools/环境清单.md`）：
+解析过程中发现的三个问题（已记入 `02-技术选型.md`，供后续真正安装时避坑）：
 
-1. `chromadb` 实际解析到 **1.5.9**（1.x），非预想的 0.5.x；后续按 1.x API 写代码。
-2. npm 首次安装报 `rollup@4.71.0` tarball 404（注册表瞬时不一致），重试后 1 分钟装完。
-3. `passlib` 与 `bcrypt ≥ 4.1` 不兼容，锁定 `bcrypt==4.0.1`。
+1. `chromadb` 会解析到 **1.5.9**（1.x），不是预想的 0.5.x；写代码按 1.x API。
+2. npm 首次安装可能报 `rollup@4.71.0` tarball 404（注册表瞬时不一致），重试即可。
+3. `passlib` 与 `bcrypt ≥ 4.1` 不兼容，必须锁 `bcrypt==4.0.1`。
 
 决策：
 
@@ -78,7 +100,7 @@
 
 | 编号 | 里程碑 | 目标日期 | 状态 |
 | --- | --- | --- | --- |
-| M0 | 设计文档与环境就位 | 2026-12-14 | 进行中（设计文档与前后端依赖已完成；Ollama、MySQL 服务待装） |
+| M0 | 设计文档体系就位 | 2026-12-14 | 已完成（文档 12 篇 + 版本文件 + 仓库；本轮按要求不装环境） |
 | M1 | 数据库落地 + 后端骨架跑通 | 待排 | 未开始 |
 | M2 | 资料入库与知识库检索闭环 | 待排 | 未开始 |
 | M3 | 医生档案与关注点画像 | 待排 | 未开始 |
@@ -92,8 +114,17 @@
 
 ## 下一步待办
 
-1. 创建 `code/backend/app/` 骨架与 `/api/health` 探活接口
-2. 用 Alembic 建立首版数据库迁移
-3. 安装 Ollama 并拉取 Qwen2.5-7B-Instruct 与 bge-m3
-4. 前端生成 Vite 脚手架与登录页
-5. 首次推送远程仓库
+> 当前处于「只写文档、不装环境」阶段，下列涉及安装与代码的条目均等指示后再执行。
+
+文档侧（不涉及安装，可继续）：
+
+1. 按指导教师意见修订需求与进度安排（任务书七个时间段仍缺阶段名称）
+2. 补充论文大纲与章节映射到设计文档
+3. 准备 RAG 评估数据集的设计（`10-测试与验收.md` 第 4 节的口径细化）
+
+环境与代码侧（待指示）：
+
+4. 安装 Ollama 与 qwen2.5、bge-m3；注册 MySQL 服务并建库
+5. 创建 `code/backend/app/` 骨架与 `/api/health`
+6. 前端生成 Vite 脚手架与登录页
+7. 首次推送远程仓库（需 GitHub 凭据）

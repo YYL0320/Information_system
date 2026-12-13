@@ -42,8 +42,10 @@
 
 ## 环境准备
 
+> 以下步骤**当前未执行**。项目处于纯文档阶段，依赖只声明未安装；需要实际运行系统时再按此执行。
+> 详细步骤、建库 SQL、配置项与排障见 [`docs/design/11-部署与环境.md`](docs/design/11-部署与环境.md)。
+
 需要预装：Python 3.13、Node.js 22、MySQL 8、Ollama（含两个模型）。
-详细步骤、建库 SQL、配置项与排障见 [`docs/design/11-部署与环境.md`](docs/design/11-部署与环境.md)。
 
 后端：
 
@@ -65,8 +67,15 @@ npm run dev
 
 ## 当前进度
 
-v0.1.0：设计文档体系与工程环境就位。后端 `app/` 与前端 `src/` 源码尚未创建，见
-`docs/main/VERSION.md` 的「下一步待办」。
+**v0.1.1：设计文档阶段。**
+
+- 已完成：`docs/design/` 12 篇设计文档、版本管理文件、仓库基础设施
+- 已就位但**未安装**：`requirements.txt`、`package.json`（只是依赖声明）
+- 未开始：后端 `app/`、前端 `src/` 源码
+
+当前阶段刻意不安装任何依赖，`code/` 下只有清单文件。要跑起来时按
+[`docs/design/11-部署与环境.md`](docs/design/11-部署与环境.md) 第 3 节逐步执行。
+进度与变更详见 `docs/main/VERSION.md`。
 
 ## 说明
 
